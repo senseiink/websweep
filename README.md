@@ -1,6 +1,6 @@
-# WebSweep
+# BugsEye
 
-A lightweight, dependency-free web vulnerability scanner written in pure Python. WebSweep checks web applications for common misconfigurations and flaws using the standard library only.
+A lightweight, dependency-free web vulnerability scanner written in pure Python. BugsEye checks web applications for common misconfigurations and flaws using the standard library only.
 
 ## Features
 
@@ -24,26 +24,26 @@ No external packages required.
 ## Usage
 
 ```
-py websweep.py <target-url> [options]
+py bugseye.py <target-url> [options]
 ```
 
 ### Examples
 
 ```bash
 # Run all checks
-py websweep.py https://example.com
+py bugseye.py https://example.com
 
 # Faster file discovery with a report
-py websweep.py http://10.0.0.8 -t 50 -o report.txt
+py bugseye.py http://10.0.0.8 -t 50 -o report.txt
 
 # Skip slow or noisy checks
-py websweep.py http://10.0.0.8 --no-files --no-xss
+py bugseye.py http://10.0.0.8 --no-files --no-xss
 
 # JSON report
-py websweep.py https://example.com -f json -o report.json
+py bugseye.py https://example.com -f json -o report.json
 
 # Route through a proxy (e.g. Burp Suite)
-py websweep.py http://10.0.0.8 --proxy http://127.0.0.1:8080
+py bugseye.py http://10.0.0.8 --proxy http://127.0.0.1:8080
 ```
 
 ### Options
@@ -85,7 +85,7 @@ Findings are tagged with a severity to help prioritize remediation:
 [HIGH] SQL injection suspected - error pattern 'sql syntax' with payload 1'
 
 ========================================================
-WebSweep completed
+BugsEye completed
 Findings     : 12
 Elapsed time : 2.31s
 ========================================================
@@ -97,4 +97,4 @@ MIT License. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
-Use WebSweep only against applications you own or have explicit written permission to test. Unauthorized vulnerability scanning may be illegal in your jurisdiction and is against the terms of service of most networks. You are responsible for how you use this tool.
+Use BugsEye only against applications you own or have explicit written permission to test. Unauthorized vulnerability scanning may be illegal in your jurisdiction and is against the terms of service of most networks. You are responsible for how you use this tool.

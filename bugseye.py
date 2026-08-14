@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WebSweep - a lightweight, dependency-free web vulnerability scanner for common misconfigurations and flaws."""
+"""BugsEye - a lightweight, dependency-free web vulnerability scanner for common misconfigurations and flaws."""
 
 import argparse
 import json
@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 
 VERSION = "1.0.0"
-DEFAULT_USER_AGENT = "WebSweep/%s" % VERSION
+DEFAULT_USER_AGENT = "BugsEye/%s" % VERSION
 BODY_LIMIT = 524288
 
 SECURITY_HEADERS = {
@@ -232,7 +232,7 @@ def write_txt(target, findings, started, elapsed):
     sorted_findings = sorted(findings, key=lambda f: order.get(f["severity"], 4))
     lines = [
         "=" * 56,
-        "WebSweep Report",
+        "BugsEye Report",
         "Target: %s" % target,
         "Generated: %s" % started.strftime("%Y-%m-%d %H:%M:%S"),
         "Findings: %d" % len(findings),
@@ -249,7 +249,7 @@ def write_txt(target, findings, started, elapsed):
 
 def write_json(target, findings, started, elapsed):
     return json.dumps({
-        "tool": "websweep",
+        "tool": "bugseye",
         "version": VERSION,
         "target": target,
         "started": started.isoformat(timespec="seconds"),
@@ -269,13 +269,13 @@ def save_output(text, output):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="websweep",
+        prog="bugseye",
         description="Lightweight web vulnerability scanner for common misconfigurations and application flaws.",
         epilog="examples:\n"
-        "  py websweep.py https://example.com\n"
-        "  py websweep.py http://10.0.0.8 -t 50 -o report.txt\n"
-        "  py websweep.py http://10.0.0.8 --no-files --no-xss\n"
-        "  py websweep.py https://example.com -f json -o report.json",
+        "  py bugseye.py https://example.com\n"
+        "  py bugseye.py http://10.0.0.8 -t 50 -o report.txt\n"
+        "  py bugseye.py http://10.0.0.8 --no-files --no-xss\n"
+        "  py bugseye.py https://example.com -f json -o report.json",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("target", help="target URL, e.g. https://example.com")
@@ -340,7 +340,7 @@ def main():
     saved = save_output(report, args.output)
 
     print("\n" + "=" * 56)
-    print("WebSweep completed")
+    print("BugsEye completed")
     print("Findings     : %d" % len(findings))
     print("Elapsed time : %.2fs" % elapsed)
     if saved:
